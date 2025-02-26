@@ -98,11 +98,15 @@ It should resolve the issue.
 ## Armbian  
 
 Like Ubuntu, the Armbian image for the Radxa Zero 3W and 3E enables NPU acceleration neither.  
-To enable the NPU, you need to install the appropriate overlay and modify the boot configuration.  
+To enable the NPU, you need to download the appropriate overlay and modify the boot configuration.  
 
-### Step 1: Add the NPU Overlay  
+### Step 1: Download the NPU Overlay
+Since the Armbian OS lacks additional overlays, you must first download the NPU overlay.<br>
+You can find the link to [download the rk3568-npu-enable.dtbo](https://github.com/Qengineering/Radxa-Zero-3-NPU-Ubuntu22) here.
 
-First, create a directory for user overlays:  
+### Step 2: Add the NPU Overlay  
+
+Next, create a directory for user overlays:  
 ```bash
 sudo mkdir /boot/overlay-user
 ```
@@ -111,7 +115,7 @@ Move the NPU overlay file to the newly created directory:
 ```bash
 sudo mv ~/Downloads/rk3568-npu-enable.dtbo /boot/overlay-user
 ```
-### Step 2: Modify the Boot Configuration  
+### Step 3: Modify the Boot Configuration  
 
 Edit the **armbianEnv.txt** file:  
 ```bash
@@ -127,16 +131,77 @@ user_overlays=rk3568-npu-enable
 
 Save and exit by pressing `<Ctrl>+<X>`, then `<Y>`, and `<Enter>`.  
 
-### Step 3: Apply the Changes  
+### Step 4: Apply the Changes  
 
 Reboot your system to activate the NPU:  
 ```bash
 sudo reboot
 ```
-### Step 4: Verify NPU Activation  
+### Step 5: Verify NPU Activation  
 
 After rebooting, check if the NPU is recognized by running:  
 
 ![Screenshot from 2025-02-24 18-32-50](https://github.com/user-attachments/assets/1aa9b3ed-6180-40d3-b531-a3ec47c3c4b0)
 
 ---
+Here's the improved version of your **Radxa Debian OS** section with clearer instructions and formatting:  
+
+---
+
+## Enabling the NPU on Radxa Debian OS  
+
+The Radxa Debian OS does not enable NPU acceleration by default.  
+To activate the NPU, you need to use the `rsetup` tool to modify the overlay tree.  
+
+---
+
+### Step 1: Open `rsetup`  
+
+Launch the `rsetup` utility with:  
+```bash
+sudo rsetup
+```
+
+---
+
+### Step 2: Enable the NPU  
+
+Navigate through the menu and select the **NPU** option:  
+
+![NPU Selection](https://github.com/user-attachments/assets/67b5b889-3531-4af5-9ca7-1d345040388c)  
+<br>  
+![NPU Enable Confirmation](https://github.com/user-attachments/assets/064c1db4-b2c1-4912-a839-de6c2615c65d)  
+
+---
+
+### Step 3: Reboot the System  
+
+After enabling the NPU overlay, reboot the system for the changes to take effect:  
+
+![Reboot Prompt](https://github.com/user-attachments/assets/92466bde-f6bc-40ca-9af6-aa2615b6b031)  
+
+```bash
+sudo reboot
+```
+
+---
+
+### Step 4: Verify NPU Activation  
+
+After rebooting, check if the NPU is recognized:  
+
+![NPU Status Check](https://github.com/user-attachments/assets/9c8d5680-6f12-495c-a284-7f575e9dc0ee)  
+
+You may also want to inspect the `/boot/extlinux/extlinux.conf` file to confirm that `rsetup` has correctly applied the overlay:  
+
+![extlinux.conf Verification](https://github.com/user-attachments/assets/58349203-2c20-4ea2-b465-90f4c5a515a4)  
+
+---
+
+### Troubleshooting: NPU Not in the List?  
+
+If the NPU option is missing from `rsetup`, you may need to perform a **full system update**:  
+
+![System Update](https://github.com/user-attachments/assets/3ddde23b-57be-48d0-a5a6-c21b9fd53ea4)  
+
+After updating, try running `rsetup` again and check if the NPU option is available.  
