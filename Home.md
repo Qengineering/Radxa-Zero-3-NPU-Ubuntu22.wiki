@@ -5,14 +5,6 @@ This guide explains how to enable the NPU by adding an overlay to the device tre
 
 We cover the three most popular operating systems.  
 
-### Prerequisites  
-Before you begin, ensure that your board has at least **2 GB of RAM**, as this is the minimum requirement for the NPU to function properly.  
-
-You can check your available memory with:  
-```bash
-free -m
-```
-
 ---
 
 ## Ubuntu 22.04 / 24.04  
